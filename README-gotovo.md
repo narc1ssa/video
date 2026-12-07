@@ -12,12 +12,20 @@
 Слушать онлайн (сервер с поддержкой перемотки): **http://127.0.0.1:8000/** — изнутри песочницы;
 в браузере пользователя плееры открываются по превью-ссылке этой же страницы.
 
-## Прямые ссылки (ветка `arena/17b8dcb9-video`)
+## Ссылки на файлы в репозитории (ветка `arena/17b8dcb9-video`)
 
-- папка: https://github.com/narc1ssa/video/tree/arena/17b8dcb9-video
-- трек: https://github.com/narc1ssa/video/raw/arena/17b8dcb9-video/sovetskaya-poteryali.mp3
-- A/B: https://github.com/narc1ssa/video/raw/arena/17b8dcb9-video/sravnenie-original-vs-pravka.mp3
-- проверка: https://github.com/narc1ssa/video/raw/arena/17b8dcb9-video/proverka-4-mesta.mp3
+Все три mp3 закоммичены в корень ветки. По ссылке `blob` GitHub показывает встроенный
+плеер и кнопку Download — это самый простой способ послушать прямо в браузере.
+
+- папка с файлами: https://github.com/narc1ssa/video/tree/arena/17b8dcb9-video
+- **итоговый трек**: https://github.com/narc1ssa/video/blob/arena/17b8dcb9-video/sovetskaya-poteryali.mp3
+- **A/B по фразам**: https://github.com/narc1ssa/video/blob/arena/17b8dcb9-video/sravnenie-original-vs-pravka.mp3
+- **проверка по словам**: https://github.com/narc1ssa/video/blob/arena/17b8dcb9-video/proverka-4-mesta.mp3
+
+Скачать сразу (без страницы): заменить `blob` на `raw` в ссылке.
+
+Важно: в панели **Diff** эти файлы всё равно будут строками «Unknown file» — она не умеет
+показывать и скачивать бинарники. Проверять надо по ссылкам выше или через превью-страницу.
 
 ## Что изменено
 
