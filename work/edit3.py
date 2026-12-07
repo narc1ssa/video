@@ -1,4 +1,10 @@
+import os
 import numpy as np, soundfile as sf, scipy.signal as ss, librosa
+
+BURST=float(os.environ.get('BURST',2.40))
+DEPTH=float(os.environ.get('DEPTH',0.15))
+CLOSD=float(os.environ.get('CLOS',0.035))
+OUTF=os.environ.get('OUT','work/edited3_48k.wav')
 
 SR=48000
 y,sr=sf.read('work/full48k.wav',dtype='float32'); assert sr==SR
@@ -104,13 +110,13 @@ for it in INST:
     vowel=out[S(it['vowelsrc'][0]):S(it['vowelsrc'][1])]
     replace(out,t0,t1,stretch(vowel,n),fade=0.010)          # 1) убрать трель -> ровная «о»
     tap_unit=y[S(it['b_burst'][0])-S(0.030):S(it['b_burst'][1])]  # реальный взрыв певца (для глухого приступа)
-    c=it.get('clos',0.035)
-    atten(out, it['t_at']-c, it['t_at']+0.018, 0.15, fade=0.006)  # 2) смычка (+ тихое окно под взрыв)
+    c=it.get('clos',CLOSD)
+    atten(out, it['t_at']-c, it['t_at']+0.018, DEPTH, fade=0.006)  # 2) смычка (+ тихое окно под взрыв)
     ref=(np.sqrt((y[S(it['t_at'])+S(0.030):S(it['t_at'])+S(0.080)]**2).mean())
          if S(it['t_at'])+S(0.080)<=len(y) else 0.05)
-    add_burst(out, it['t_at']+0.001, y[S(it['t_src'][0]):S(it['t_src'][1])], gain=2.40, ref=ref)
+    add_burst(out, it['t_at']+0.001, y[S(it['t_src'][0]):S(it['t_src'][1])], gain=BURST, ref=ref)
     tap_tap(out, it['b'][0], it['b'][1], y[S(t0):S(t1)], n_taps=2, level=1.0)  # 3) «б» -> трель «р»
     print(it['name'],'ok')
 
-sf.write('work/edited3_48k.wav',out,SR)
+sf.write(OUTF,out,SR)
 print('written')
